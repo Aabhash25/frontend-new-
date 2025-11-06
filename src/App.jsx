@@ -1,28 +1,23 @@
 import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
+import Signup from "./pages/SignUp";
 import Login from "./pages/Login";
-import Signup from "./pages/Signup";
+import UserDashboard from "./pages/UserDashboaard";
+import EstimatorDashboard from "./pages/EstimatorDashboard";
 
-const App = () => {
+function App() {
   return (
     <>
       <Navbar />
-      <div className="mt-16">
-        {" "}
-        {/* space to prevent content overlap with fixed navbar */}
-        <Routes>
-          <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<Signup />} />
-          <Route
-            path="/"
-            element={
-              <h1 className="text-center mt-10 text-2xl">Welcome to MyApp</h1>
-            }
-          />
-        </Routes>
-      </div>
+      <Routes>
+        <Route path="/" element={<h1>Home Page</h1>} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/user-dashboard" element={<UserDashboard />} />
+        <Route path="/estimator-dashboard" element={<EstimatorDashboard />} />
+      </Routes>
     </>
   );
-};
+}
 
 export default App;
